@@ -623,9 +623,13 @@ const breadcrumbData = {
 		});
 	}
 
+	let mapsInitialized = false;
+
 	function initLazyMaps() {
+		if (mapsInitialized) return;
 		const containers = document.querySelectorAll<HTMLElement>(".map-container");
 		if (!containers.length) return;
+		mapsInitialized = true;
 
 		const loadMap = (container: HTMLElement) => {
 			const iframe = container.querySelector<HTMLIFrameElement>("iframe[data-src]");
@@ -656,6 +660,31 @@ const breadcrumbData = {
 				containers.forEach((c) => observer.observe(c));
 			}
 		};
+
+		window.addEventListener("pagehide", () => {
+			containers.forEach((container) => {
+				const iframe = container.querySelector<HTMLIFrameElement>("iframe");
+				if (iframe && !iframe.dataset.src && iframe.src) {
+					const placeholder = iframe.cloneNode(false) as HTMLIFrameElement;
+					placeholder.dataset.src = iframe.src;
+					placeholder.removeAttribute("src");
+					iframe.remove();
+					(container as any).__mapPlaceholder = placeholder;
+				}
+			});
+		});
+
+		window.addEventListener("pageshow", (event) => {
+			if (!event.persisted) return;
+			containers.forEach((container) => {
+				const placeholder = (container as any).__mapPlaceholder as HTMLIFrameElement | undefined;
+				if (placeholder && !container.querySelector("iframe")) {
+					container.appendChild(placeholder);
+					delete (container as any).__mapPlaceholder;
+				}
+			});
+			setupObserver();
+		});
 
 		if ("requestIdleCallback" in window) {
 			(window as any).requestIdleCallback(setupObserver, { timeout: 3000 });
