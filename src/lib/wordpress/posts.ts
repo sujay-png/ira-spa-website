@@ -7,53 +7,67 @@ import { stripHtml } from "../../utils/formatters";
 export const POSTS_PER_PAGE = 9;
 const FALLBACK_IMAGE = "/images/spa-treatment.webp";
 
-// In-memory caching with TTL
+// In-memory caching with TTL and in-flight deduplication
 let cachedPosts: WPPost[] | null = null;
 let lastPostsFetch = 0;
+let inFlightPosts: Promise<WPPost[]> | null = null;
 const POSTS_CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
 export async function getAllPosts(): Promise<WPPost[]> {
 	if (cachedPosts && Date.now() - lastPostsFetch < POSTS_CACHE_TTL) {
 		return cachedPosts;
 	}
-
-	const data = await fetchGraphQL(ALL_POSTS_QUERY);
-	if (!data?.posts?.nodes) {
-		return cachedPosts || [];
+	if (inFlightPosts) {
+		return inFlightPosts;
 	}
 
-	// Map the GraphQL response back to the REST shape so .astro files don't break
-	const mapped = data.posts.nodes.map((node: any) => ({
-		id: node.databaseId,
-		slug: node.slug,
-		date: node.date,
-		modified: node.modified,
-		title: { rendered: node.title || "" },
-		excerpt: { rendered: node.excerpt || "" },
-		content: { rendered: "" },
-		_embedded: {
-			author: [{ name: node.author?.node?.name || "Ira Spa Team" }],
-			"wp:featuredmedia": [{
-				source_url: node.featuredImage?.node?.sourceUrl || FALLBACK_IMAGE,
-				alt_text: node.featuredImage?.node?.altText || node.title || "Ira Spa",
-				media_details: {
-					sizes: node.featuredImage?.node?.mediaDetails?.sizes || []
-				}
-			}],
-			"wp:term": [
-				node.categories?.nodes?.map((cat: any) => ({
-					id: cat.databaseId,
-					name: cat.name,
-					slug: cat.slug,
-					taxonomy: "category"
-				})) || []
-			]
-		}
-	}));
+	inFlightPosts = (async () => {
+		try {
+			const data = await fetchGraphQL(ALL_POSTS_QUERY);
+			if (!data?.posts?.nodes) {
+				return cachedPosts || [];
+			}
 
-	cachedPosts = mapped;
-	lastPostsFetch = Date.now();
-	return mapped;
+			// Map the GraphQL response back to the REST shape so .astro files don't break
+			const mapped = data.posts.nodes.map((node: any) => ({
+				id: node.databaseId,
+				slug: node.slug,
+				date: node.date,
+				modified: node.modified,
+				title: { rendered: node.title || "" },
+				excerpt: { rendered: node.excerpt || "" },
+				content: { rendered: "" },
+				_embedded: {
+					author: [{ name: node.author?.node?.name || "Ira Spa Team" }],
+					"wp:featuredmedia": [{
+						source_url: node.featuredImage?.node?.sourceUrl || FALLBACK_IMAGE,
+						alt_text: node.featuredImage?.node?.altText || node.title || "Ira Spa",
+						media_details: {
+							sizes: node.featuredImage?.node?.mediaDetails?.sizes || []
+						}
+					}],
+					"wp:term": [
+						node.categories?.nodes?.map((cat: any) => ({
+							id: cat.databaseId,
+							name: cat.name,
+							slug: cat.slug,
+							taxonomy: "category"
+						})) || []
+					]
+				}
+			}));
+
+			if (mapped.length > 0) {
+				cachedPosts = mapped;
+				lastPostsFetch = Date.now();
+			}
+			return mapped;
+		} finally {
+			inFlightPosts = null;
+		}
+	})();
+
+	return inFlightPosts;
 }
 
 export async function getPostBySlug(slug: string): Promise<WPPost | null> {
