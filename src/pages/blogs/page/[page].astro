@@ -1,4 +1,6 @@
 ---
+export const prerender = true;
+
 import Layout from "../../../layouts/Layout.astro";
 import Footer from "../../../components/common/Footer.astro";
 import { 
@@ -11,28 +13,20 @@ import {
 } from "../../../lib/wordpress";
 import { getBlogPaginationSEO } from "../../../data/seo";
 
-
-
-// 1. Grab the page number dynamically from the URL
-const { page } = Astro.params;
-const pageNum = Number(page);
-
-// 2. Handle invalid page numbers gracefully
-if (isNaN(pageNum) || pageNum < 2) {
-	return Astro.redirect('/blogs/');
+export async function getStaticPaths() {
+	const [allPosts, categories] = await Promise.all([getAllPosts(), getCategories()]);
+	const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+	const paths = [];
+	for (let p = 2; p <= totalPages; p++) {
+		paths.push({
+			params: { page: String(p) },
+			props: { allPosts, categories, pageNum: p, totalPages },
+		});
+	}
+	return paths;
 }
 
-const [allPosts, categories] = await Promise.all([getAllPosts(), getCategories()]);
-
-const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
-
-// 3. If they try to go to a page that doesn't exist (like page 99), 404 them
-if (pageNum > totalPages) {
-	return new Response(null, {
-		status: 404,
-		statusText: 'Not found'
-	});
-}
+const { allPosts, categories, pageNum, totalPages } = Astro.props;
 
 const pagePosts = allPosts.slice((pageNum - 1) * POSTS_PER_PAGE, pageNum * POSTS_PER_PAGE);
 

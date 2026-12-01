@@ -1,35 +1,35 @@
 ---
+export const prerender = true;
+
 import Layout from "../../../../../layouts/Layout.astro";
 import Footer from "../../../../../components/common/Footer.astro";
 import PostGrid from "../../../../../components/blog/PostGrid.astro";
 import { getAllPosts, getCategories, getPostCategories, POSTS_PER_PAGE } from "../../../../../lib/wordpress";
 import { getBlogCategorySEO } from "../../../../../data/seo";
 
-Astro.response.headers.set('Cache-Control', 's-maxage=60, stale-while-revalidate=3600');
-
-const { category, page } = Astro.params;
-const pageNum = Number(page);
-
-if (isNaN(pageNum) || pageNum < 2) {
-	return Astro.redirect(`/blogs/category/${category}/`);
+export async function getStaticPaths() {
+	const [categories, allPosts] = await Promise.all([getCategories(), getAllPosts()]);
+	const paths = [];
+	for (const currentCat of categories) {
+		const posts = allPosts.filter((p) => getPostCategories(p).some((c) => c.slug === currentCat.slug));
+		const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
+		for (let p = 2; p <= totalPages; p++) {
+			paths.push({
+				params: { category: currentCat.slug, page: String(p) },
+				props: { currentCat, categories, posts, pageNum: p, totalPages },
+			});
+		}
+	}
+	return paths;
 }
 
-const categories = await getCategories();
-const currentCat = categories.find((c) => c.slug === category);
+Astro.response.headers.set('Cache-Control', 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800');
+
+const { category } = Astro.params;
+const { currentCat, categories, posts, pageNum, totalPages } = Astro.props;
 
 if (!currentCat) {
 	return Astro.redirect("/blogs/");
-}
-
-const allPosts = await getAllPosts();
-const posts = allPosts.filter((p) => getPostCategories(p).some((c) => c.slug === category));
-const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
-
-if (pageNum > totalPages) {
-	return new Response(null, {
-		status: 404,
-		statusText: 'Not found'
-	});
 }
 
 const pagePosts = posts.slice((pageNum - 1) * POSTS_PER_PAGE, pageNum * POSTS_PER_PAGE);

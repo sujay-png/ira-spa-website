@@ -1,11 +1,14 @@
 ---
+export const prerender = true;
+
 import Layout from "../../layouts/Layout.astro";
 import Footer from "../../components/common/Footer.astro";
 import BlogReadNextCard from "../../components/blog/BlogReadNextCard.astro";
 import BlogBookingForm from "../../components/blog/BlogBookingForm.astro";
 
 import {
-	getPostWithRelated,
+	getAllPosts,
+	getPostBySlug,
 	getFeaturedImage,
 	getAuthorName,
 	getPostCategories,
@@ -15,15 +18,19 @@ import {
 } from "../../lib/wordpress";
 import { getBlogSEO, sanitizePostContent } from "../../data/seo";
 
-// 1. Grab the slug directly from the URL (No getStaticPaths needed in SSR)
+export async function getStaticPaths() {
+	const allPosts = await getAllPosts();
+	return allPosts.map((p) => ({
+		params: { slug: p.slug },
+		props: { allPosts },
+	}));
+}
+
 const { slug } = Astro.params;
+const { allPosts = [] } = Astro.props;
 
-// 2. Fetch the exact post and recent related posts in a single GraphQL round-trip
-const { post, recentPosts: allPosts } = slug
-	? await getPostWithRelated(slug)
-	: { post: null, recentPosts: [] };
+const post = slug ? await getPostBySlug(slug) : null;
 
-// 3. If the post doesn't exist, safely trigger a 404
 if (!post) {
 	return new Response(null, {
 		status: 404,
