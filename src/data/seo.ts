@@ -127,10 +127,12 @@ export const staticPagesSEO: Record<string, PageSEO> = {
 			"Discover the story of Ira Spa in Mangalore and Kalaburagi. We have offered expert massage therapies, organic treatments, and holistic wellness.",
 		keywords: [
 			"about ira spa",
+			"Certified massage therapists in Mangalore",
 			"spa story mangalore",
 			"massage history mangalore",
 			"organic spa treatments karnataka",
 			"holistic wellness mangalore",
+			"herbal therapy in Mangalore",
 			"professional therapists mangalore"
 		],
 		image: "/images/Aboutus_story.webp",
