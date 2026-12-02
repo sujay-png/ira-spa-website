@@ -21,6 +21,628 @@ const bannerPreload = await getImage({
 	height: 800,
 	format: "webp",
 });
+
+const ourserviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.iraspa.in/#website",
+      "url": "https://www.iraspa.in/",
+      "name": "Ira Spa",
+      "description": "Luxury Massage & Wellness Spa in Mangalore & Kalaburgi",
+      "publisher": {
+        "@id": "https://www.iraspa.in/#organization"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://www.iraspa.in/ourservice/#webpage",
+      "url": "https://www.iraspa.in/ourservice/",
+      "name": "Ira Spa | Spa Therapy Service in Mangalore",
+      "description": "Discover a complete range of relaxation rituals at Ira Spa. From expert body massages and Thai therapies to refreshing facials and foot spas. Book your session.",
+      "keywords": [
+        "best spa treatments karnataka",
+        "body massages",
+        "facial treatments",
+        "foot reflexology mangalore",
+        "thai therapy kalaburagi",
+        "body polishing"
+      ],
+      "isPartOf": {
+        "@id": "https://www.iraspa.in/#website"
+      },
+      "about": {
+        "@id": "https://www.iraspa.in/#organization"
+      },
+      "mainEntity": {
+        "@id": "https://www.iraspa.in/ourservice/#catalog"
+      },
+      "breadcrumb": {
+        "@id": "https://www.iraspa.in/ourservice/#breadcrumb"
+      },
+      "inLanguage": "en-IN"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.iraspa.in/ourservice/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.iraspa.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://www.iraspa.in/ourservice/"
+        }
+      ]
+    },
+    {
+      "@type": [
+        "Organization",
+        "HealthAndBeautyBusiness"
+      ],
+      "@id": "https://www.iraspa.in/#organization",
+      "name": "Ira Spa",
+      "url": "https://www.iraspa.in/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.iraspa.in/logo.webp"
+      },
+      "description": "Luxury massage and holistic wellness sanctuary in Mangalore and Kalaburagi, Karnataka offering body massages, herbal rituals, Thai therapies, body polishing, facials, and foot spas.",
+      "hasOfferCatalog": {
+        "@id": "https://www.iraspa.in/ourservice/#catalog"
+      },
+      "sameAs": [
+        "https://www.instagram.com/the_ira_spa/",
+        "https://www.facebook.com/share/1BW2YTGEVW/",
+        "https://www.linkedin.com/in/ira-spa-a3a618382",
+        "https://www.youtube.com/@IraSpa-n5f"
+      ],
+      "subOrganization": [
+        {
+          "@id": "https://www.iraspa.in/Contactus/Mangalore/#dayspa"
+        },
+        {
+          "@id": "https://www.iraspa.in/Contactus/Kalaburgi/#dayspa"
+        }
+      ]
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": "https://www.iraspa.in/ourservice/#catalog",
+      "name": "Ira Spa Complete Service Menu",
+      "url": "https://www.iraspa.in/ourservice/",
+      "itemListElement": [
+        {
+          "@type": "OfferCatalog",
+          "name": "Body Massage",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Classic Swedish Therapy",
+                "description": "Gentle full-body massage in 60, 90, or 120 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "2200",
+                "maxPrice": "4000",
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Deep Tissue Therapy",
+                "description": "Intense therapeutic massage designed to release chronic muscle tension and promote long-term recovery in 60, 90, or 120 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "2750",
+                "maxPrice": "5500",
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Aroma Therapy",
+                "description": "Essential oil relaxation ritual available in 60, 90, or 120 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "2400",
+                "maxPrice": "4800",
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Balinese Therapy",
+                "description": "Holistic full-body massage combining gentle stretches, acupressure, and aromatherapy in 60, 90, or 120 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "2750",
+                "maxPrice": "5500",
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Ira Signature Therapy",
+                "description": "Customized signature full-body massage ritual in 60 or 90 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "3000",
+                "maxPrice": "4500",
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Tandem (Four Hands) Therapy",
+                "description": "Synchronized two-therapist massage ritual in 60 or 90 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "4000",
+                "maxPrice": "5500",
+                "priceCurrency": "INR"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Herbal Therapy",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Herbal Potli",
+                "description": "Warm herbal poultice massage ritual in 60 or 90 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "3000",
+                "maxPrice": "4000",
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Hot Stone Therapy",
+                "description": "Heated smooth stone massage therapy in 60 or 90 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "3200",
+                "maxPrice": "4800",
+                "priceCurrency": "INR"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Thai Therapy",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Traditional Thai Therapy",
+                "description": "Assisted yoga-like stretching and acupressure therapy in 60, 90, or 120 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "2400",
+                "maxPrice": "4800",
+                "priceCurrency": "INR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Bamboo Therapy",
+                "description": "Deep-rolling warm bamboo massage ritual in 60 or 90 minute sessions."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": "4000",
+                "maxPrice": "5500",
+                "priceCurrency": "INR"
+              }
+            }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Body Polishing",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Full Body Polishing - Black Currant (Dry Skin)",
+                "description": "60 minute hydrating full-body exfoliation and polishing ritual for dry skin."
+              },
+              "price": "3500",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Full Body Polishing - Chocolate (Brightening and Nourishing)",
+                "description": "60 minute brightening and nourishing full-body polishing treatment."
+              },
+              "price": "3500",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Full Body Polishing - Orange (De-tan)",
+                "description": "60 minute de-tan full-body exfoliation and skin renewal ritual."
+              },
+              "price": "3500",
+              "priceCurrency": "INR"
+            }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Clean-Ups & Facial Treatments",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Watermelon Clean-Up",
+                "description": "30 minute refreshing skin clean-up session."
+              },
+              "price": "700",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Strawberry Clean-Up",
+                "description": "30 minute revitalizing skin clean-up session."
+              },
+              "price": "800",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Hydra Dew Facial (Dry & Dehydrated Skin)",
+                "description": "45 minute deeply hydrating facial ritual for dry and dehydrated skin."
+              },
+              "price": "1000",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Rejuvenating Facial (All Skin Types)",
+                "description": "45 minute skin renewal facial suitable for all skin types."
+              },
+              "price": "1200",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Herbal Pearl Facial",
+                "description": "45 minute luminous herbal pearl facial treatment."
+              },
+              "price": "2000",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Deep Pore Cleansing Facial (Oily Skin)",
+                "description": "60 minute purifying premium facial tailored for oily skin."
+              },
+              "price": "2400",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Whitening Facial (Dull & Uneven Skin Tone)",
+                "description": "60 minute brightening premium facial for dull and uneven skin tone."
+              },
+              "price": "2500",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Herbal Gold Signature Facial",
+                "description": "60 minute luxury herbal gold signature facial ritual."
+              },
+              "price": "3500",
+              "priceCurrency": "INR"
+            }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Quick Massage",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Foot Reflexology",
+                "description": "30 minute targeted pressure-point foot reflexology session."
+              },
+              "price": "1200",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Head, Neck & Shoulder Massage",
+                "description": "30 minute focused upper-body tension relief massage."
+              },
+              "price": "1300",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Back Massage (Without Shower)",
+                "description": "30 minute targeted back pain relief session."
+              },
+              "price": "1600",
+              "priceCurrency": "INR"
+            }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Foot Spa / Pedicure",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Classic Paraffin Wax Pedicure (Melon & Litchi)",
+                "description": "45 minute softening paraffin wax foot spa and pedicure."
+              },
+              "price": "800",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Anti-Oxidant Pedicure (Lemon)",
+                "description": "60 minute refreshing lemon anti-oxidant foot spa ritual."
+              },
+              "price": "800",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Moisturizing Exotic Pedicure (Berry)",
+                "description": "60 minute nourishing berry foot spa and pedicure."
+              },
+              "price": "800",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "De-Stress Refreshment Foot Spa (Mint)",
+                "description": "60 minute cooling mint foot spa ritual."
+              },
+              "price": "1000",
+              "priceCurrency": "INR"
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Brightening De-Tan Pedicure (Sheen Tangy)",
+                "description": "60 minute brightening and de-tanning foot spa treatment."
+              },
+              "price": "1200",
+              "priceCurrency": "INR"
+            }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Mom to Be Care & Mom Care",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Mom to Be Care (Pre-Delivery Massage Session)",
+                "description": "Specialized pre-delivery care including Head and Neck Massage, Shoulder and Back Massage, and Foot Reflexology."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Mom Care (Post-Delivery Full Body Massage)",
+                "description": "Restorative post-delivery full-body massage ritual for new mothers."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "@type": "DaySpa",
+      "@id": "https://www.iraspa.in/Contactus/Mangalore/#dayspa",
+      "name": "Ira Spa - Kodialbail, Mangalore",
+      "url": "https://www.iraspa.in/Contactus/Mangalore/",
+      "mainEntityOfPage": "https://www.iraspa.in/ourservice/",
+      "parentOrganization": {
+        "@id": "https://www.iraspa.in/#organization"
+      },
+      "description": "Luxury spa therapy services in Kodialbail, Mangalore offering body massages, Traditional Thai therapy, herbal treatments, body polishing, facials, and foot reflexology.",
+      "telephone": "+91-89716-67199",
+      "priceRange": "₹₹",
+      "currenciesAccepted": "INR",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, UPI",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "#301, 3rd Floor, Lotus Paradise Elite, Opp AJ Grand Hotel, Kodialbail",
+        "addressLocality": "Mangalore",
+        "addressRegion": "Karnataka",
+        "postalCode": "575003",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Mangalore"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "21:30"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@id": "https://www.iraspa.in/ourservice/#catalog"
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.iraspa.in/book-an-appointment/"
+        },
+        "result": {
+          "@type": "Reservation",
+          "name": "Book a Spa Service in Mangalore"
+        }
+      }
+    },
+    {
+      "@type": "DaySpa",
+      "@id": "https://www.iraspa.in/Contactus/Kalaburgi/#dayspa",
+      "name": "Ira Spa - Sedam Road, Kalaburagi",
+      "url": "https://www.iraspa.in/Contactus/Kalaburgi/",
+      "mainEntityOfPage": "https://www.iraspa.in/ourservice/",
+      "parentOrganization": {
+        "@id": "https://www.iraspa.in/#organization"
+      },
+      "description": "Luxury spa therapy services on Sedam Road, Kalaburagi offering body massages, Traditional Thai therapy, herbal treatments, body polishing, facials, and foot spas.",
+      "telephone": "+91-70228-65999",
+      "priceRange": "₹₹",
+      "currenciesAccepted": "INR",
+      "paymentAccepted": "Cash, Credit Card, Debit Card, UPI",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "1st floor, Tulips Inn by Vkg Hotel, Sedam Rd, opp. ESIC Hospital",
+        "addressLocality": "Kalaburagi",
+        "addressRegion": "Karnataka",
+        "postalCode": "585106",
+        "addressCountry": "IN"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Kalaburagi"
+        },
+        {
+          "@type": "State",
+          "name": "Karnataka"
+        }
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "21:30"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@id": "https://www.iraspa.in/ourservice/#catalog"
+      },
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.iraspa.in/book-an-appointment/"
+        },
+        "result": {
+          "@type": "Reservation",
+          "name": "Book a Spa Service in Kalaburagi"
+        }
+      }
+    }
+  ]
+};
 ---
 
 <Layout
@@ -69,6 +691,7 @@ const bannerPreload = await getImage({
 
 	<MenuList />
 	<Footer />
+	<script type="application/ld+json" set:html={JSON.stringify(ourserviceSchema)} />
 </Layout>
 
 <style>
