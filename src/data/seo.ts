@@ -130,6 +130,7 @@ export const staticPagesSEO: Record<string, PageSEO> = {
 			"Certified massage therapists in Mangalore",
 			"spa story mangalore",
 			"massage history mangalore",
+			"body polishing in mangalore",
 			"organic spa treatments karnataka",
 			"holistic wellness mangalore",
 			"herbal therapy in Mangalore",
