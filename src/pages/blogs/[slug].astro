@@ -1,14 +1,11 @@
 ---
-export const prerender = true;
-
 import Layout from "../../layouts/Layout.astro";
 import Footer from "../../components/common/Footer.astro";
 import BlogReadNextCard from "../../components/blog/BlogReadNextCard.astro";
 import BlogBookingForm from "../../components/blog/BlogBookingForm.astro";
 
 import {
-	getAllPosts,
-	getPostBySlug,
+	getPostWithRelated,
 	getFeaturedImage,
 	getAuthorName,
 	getPostCategories,
@@ -18,18 +15,11 @@ import {
 } from "../../lib/wordpress";
 import { getBlogSEO, sanitizePostContent } from "../../data/seo";
 
-export async function getStaticPaths() {
-	const allPosts = await getAllPosts();
-	return allPosts.map((p) => ({
-		params: { slug: p.slug },
-		props: { allPosts },
-	}));
-}
-
 const { slug } = Astro.params;
-const { allPosts = [] } = Astro.props;
 
-const post = slug ? await getPostBySlug(slug) : null;
+const { post, recentPosts: allPosts } = slug
+	? await getPostWithRelated(slug)
+	: { post: null, recentPosts: [] };
 
 if (!post) {
 	return new Response(null, {
