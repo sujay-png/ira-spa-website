@@ -258,13 +258,19 @@ const bannerSrcset = isWpBanner
 		display: inline-flex;
 	}
 
-	/* Right Sidebar */
+	/* Right Sidebar (Sticky Read Next + Private Reservation) */
 	.post__sidebar {
 		display: flex;
 		flex-direction: column;
-		gap: 2.75rem;
-		height: 100%;
-		position: relative;
+		gap: 2rem;
+		position: -webkit-sticky;
+		position: sticky;
+		top: calc(var(--header-height, 84px) + 1.25rem);
+		align-self: start;
+		max-height: calc(100vh - var(--header-height, 84px) - 2rem);
+		overflow-y: auto;
+		scrollbar-width: thin;
+		z-index: 20;
 	}
 
 	.read-next__header {
@@ -297,13 +303,7 @@ const bannerSrcset = isWpBanner
 		gap: 1.15rem;
 	}
 
-	/* Sticky booking form container */
 	.post__sidebar-form {
-		position: -webkit-sticky;
-		position: sticky;
-		top: calc(var(--header-height, 84px) + 1.25rem);
-		z-index: 20;
-		align-self: start;
 		width: 100%;
 	}
 
@@ -315,13 +315,10 @@ const bannerSrcset = isWpBanner
 		}
 
 		.post__sidebar {
-			margin-top: 1rem;
-		}
-
-		.post__sidebar-form {
 			position: static;
 			max-height: none;
 			overflow-y: visible;
+			margin-top: 1rem;
 		}
 
 		.read-next__list {
