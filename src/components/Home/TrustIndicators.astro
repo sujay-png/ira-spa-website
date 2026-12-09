@@ -214,37 +214,39 @@
       observer.observe(grid);
     }
 
-    // 2. 3D Tilt Bending Hover Effect
-    const cards = document.querySelectorAll<HTMLElement>('.trust-card');
-    
-    cards.forEach(card => {
-      const inner = card.querySelector<HTMLElement>('.card-inner');
-      if (!inner) return;
+    // 2. 3D Tilt Bending Hover Effect (desktop fine-pointer only)
+    if (window.matchMedia("(pointer: fine)").matches) {
+      const cards = document.querySelectorAll<HTMLElement>('.trust-card');
       
-      card.addEventListener('mousemove', (e: MouseEvent) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
+      cards.forEach(card => {
+        const inner = card.querySelector<HTMLElement>('.card-inner');
+        if (!inner) return;
         
-        const centerX = rect.width / 2;
-        const centerY = rect.height / 2;
+        card.addEventListener('mousemove', (e: MouseEvent) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          
+          // max rotation is 12 degrees
+          const rotateX = ((y - centerY) / centerY) * -12; 
+          const rotateY = ((x - centerX) / centerX) * 12;
+          
+          inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
         
-        // max rotation is 12 degrees
-        const rotateX = ((y - centerY) / centerY) * -12; 
-        const rotateY = ((x - centerX) / centerX) * 12;
+        card.addEventListener('mouseleave', () => {
+          inner.style.transform = `rotateX(0deg) rotateY(0deg)`;
+          inner.style.transition = `transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+        });
         
-        inner.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        card.addEventListener('mouseenter', () => {
+          inner.style.transition = `transform 0.1s ease-out`;
+        });
       });
-      
-      card.addEventListener('mouseleave', () => {
-        inner.style.transform = `rotateX(0deg) rotateY(0deg)`;
-        inner.style.transition = `transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
-      });
-      
-      card.addEventListener('mouseenter', () => {
-        inner.style.transition = `transform 0.1s ease-out`;
-      });
-    });
+    }
   }
 
   initTrustIndicators();

@@ -23,10 +23,11 @@ const seo = getSEO("/");
 
 const heroPreload = await getImage({
 	src: heroImg,
-	widths: [380, 580, 768, 1024, 1200],
-	sizes: "100vw",
-	width: 1200,
-	height: 800,
+	widths: [380, 580, 768, 1024],
+	sizes: "(max-width: 768px) 100vw, 1024px",
+	width: 1024,
+	height: 683,
+	quality: 62,
 	format: "webp",
 });
 
@@ -275,7 +276,7 @@ const homeSchema = {
 	preloadImage={{
 		src: heroPreload.src,
 		srcset: heroPreload.srcSet.attribute,
-		sizes: "100vw",
+		sizes: "(max-width: 768px) 100vw, 1024px",
 		type: "image/webp",
 	}}
 >
@@ -283,10 +284,12 @@ const homeSchema = {
 		<Image
 			src={heroImg}
 			alt="Luxury Spa and Massage Treatment in Mangalore"
-			widths={[380, 580, 768, 1024, 1200]}
-			sizes="100vw"
-			width={1200}
-			height={800}
+			widths={[380, 580, 768, 1024]}
+			sizes="(max-width: 768px) 100vw, 1024px"
+			width={1024}
+			height={683}
+			quality={62}
+			format="webp"
 			fetchpriority="high"
 			loading="eager"
 			decoding="async"

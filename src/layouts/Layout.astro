@@ -185,21 +185,7 @@ const jsonLd = {
 		/>
 		<link
 			rel="preload"
-			href="/fonts/poppins-600.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin
-		/>
-		<link
-			rel="preload"
 			href="/fonts/playfair-normal.woff2"
-			as="font"
-			type="font/woff2"
-			crossorigin
-		/>
-		<link
-			rel="preload"
-			href="/fonts/playfair-italic.woff2"
 			as="font"
 			type="font/woff2"
 			crossorigin
@@ -219,12 +205,12 @@ const jsonLd = {
 				}
 				function scheduleClarity(){
 					if("requestIdleCallback" in c){
-						c.requestIdleCallback(loadClarity,{timeout:3500});
+						c.requestIdleCallback(loadClarity,{timeout:7000});
 					}else{
-						setTimeout(loadClarity,2500);
+						setTimeout(loadClarity,7000);
 					}
 				}
-				["pointerdown","keydown","scroll"].forEach(function(ev){
+				["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){
 					c.addEventListener(ev,loadClarity,{once:true,passive:true});
 				});
 				if(l.readyState==="complete"){
@@ -551,6 +537,12 @@ const jsonLd = {
 	}
 
 	@media (max-width: 860px) {
+		.site-header {
+			background: rgba(11, 11, 10, 0.96);
+			backdrop-filter: none;
+			-webkit-backdrop-filter: none;
+		}
+
 		.header-cta {
 		  display: none;
 		}
