@@ -203,21 +203,9 @@ const jsonLd = {
 					t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 					y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 				}
-				function scheduleClarity(){
-					if("requestIdleCallback" in c){
-						c.requestIdleCallback(loadClarity,{timeout:7000});
-					}else{
-						setTimeout(loadClarity,7000);
-					}
-				}
-				["pointerdown","keydown","scroll","touchstart"].forEach(function(ev){
+				["pointerdown","keydown","touchstart","wheel","mousemove"].forEach(function(ev){
 					c.addEventListener(ev,loadClarity,{once:true,passive:true});
 				});
-				if(l.readyState==="complete"){
-					scheduleClarity();
-				}else{
-					c.addEventListener("load",scheduleClarity,{once:true});
-				}
 			})(window, document, "clarity", "script", "u2d83yza4g");
 		</script>
 
