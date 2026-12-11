@@ -45,7 +45,9 @@ const treatments = footSpaTreatments;
                                 alt={treatment.name}
                                 width="600"
                                 height="420"
-                                loading="lazy"
+                                loading={i === 0 ? "eager" : "lazy"}
+                                fetchpriority={i === 0 ? "high" : undefined}
+                                decoding="async"
                             />
                         </div>
                         <div class="treatment-content">
