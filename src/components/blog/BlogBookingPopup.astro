@@ -11,58 +11,68 @@
 	hidden
 >
 	<div class="bbp-modal">
+		<button
+			type="button"
+			id="bbp-close"
+			class="bbp-close"
+			aria-label="Close appointment popup"
+		>
+			&times;
+		</button>
+
 		<div class="bbp-header">
-			<h2 id="bbp-title" class="bbp-title">Book Your Appointment</h2>
-			<button
-				type="button"
-				id="bbp-close"
-				class="bbp-close"
-				aria-label="Close appointment popup"
-			>
-				&times;
-			</button>
+			<span class="bbp-eyebrow">Private Reservation</span>
+			<h2 id="bbp-title" class="bbp-title">Reserve Your Session</h2>
+			<p class="bbp-subtitle">
+				Indulge in holistic therapies at Ira Spa.
+			</p>
 		</div>
 
 		<form id="bbp-form" class="bbp-form" novalidate>
-			<div class="bbp-field">
-				<label for="bbp-name">Name</label>
-				<input
-					type="text"
-					id="bbp-name"
-					name="name"
-					placeholder="Name"
-					required
-				/>
+			<div class="bbp-row">
+				<div class="bbp-field">
+					<label for="bbp-name">Name</label>
+					<input
+						type="text"
+						id="bbp-name"
+						name="name"
+						placeholder="Your full name"
+						required
+					/>
+				</div>
+
+				<div class="bbp-field">
+					<label for="bbp-phone">Ph. No</label>
+					<input
+						type="tel"
+						id="bbp-phone"
+						name="phone"
+						placeholder="+91 00000 00000"
+						required
+					/>
+				</div>
+			</div>
+
+			<div class="bbp-row">
+				<div class="bbp-field">
+					<label for="bbp-location">Location</label>
+					<select id="bbp-location" name="location" required>
+						<option value="" disabled selected hidden>Select branch</option>
+						<option value="mangalore">Mangalore</option>
+						<option value="kalaburagi">Kalaburagi</option>
+					</select>
+				</div>
+
+				<div class="bbp-field">
+					<label for="bbp-date">Appointment Date</label>
+					<input type="date" id="bbp-date" name="date" required />
+				</div>
 			</div>
 
 			<div class="bbp-field">
-				<label for="bbp-phone">Phone Number</label>
-				<input
-					type="tel"
-					id="bbp-phone"
-					name="phone"
-					placeholder="+91"
-					required
-				/>
-			</div>
-
-			<div class="bbp-field">
-				<label for="bbp-location">Location</label>
-				<select id="bbp-location" name="location" required>
-					<option value="kalaburagi" selected>Kalaburgi - Gulbarga</option>
-					<option value="mangalore">Mangalore</option>
-				</select>
-			</div>
-
-			<div class="bbp-field">
-				<label for="bbp-date">Appointment date</label>
-				<input type="date" id="bbp-date" name="date" required />
-			</div>
-
-			<div class="bbp-field">
-				<label for="bbp-services">Select Services</label>
+				<label for="bbp-services">Select Service</label>
 				<select id="bbp-services" name="services" required>
-					<option value="" disabled selected hidden></option>
+					<option value="" disabled selected hidden>Choose your experience</option>
 					<option value="massage">Body Massage</option>
 					<option value="herbal">Herbal Therapy</option>
 					<option value="polishing">Body Polishing</option>
@@ -75,9 +85,9 @@
 			</div>
 
 			<div class="bbp-field">
-				<label for="bbp-time">Preffered Time Hours</label>
+				<label for="bbp-time">Preferred Time</label>
 				<select id="bbp-time" name="time" required>
-					<option value="" disabled selected hidden></option>
+					<option value="" disabled selected hidden>Select a time slot</option>
 					<option value="10:00">10:00 AM - 11:00 AM</option>
 					<option value="11:00">11:00 AM - 12:00 PM</option>
 					<option value="12:00">12:00 PM - 1:00 PM</option>
@@ -90,16 +100,22 @@
 			</div>
 
 			<button type="submit" id="bbp-submit" class="bbp-submit">
-				SEND
+				Reserve My Session
 			</button>
 
 			<p id="bbp-error" class="bbp-error" hidden></p>
 		</form>
 
 		<div id="bbp-success" class="bbp-success" hidden>
-			<h3>Appointment Request Sent</h3>
-			<p>Thank you for booking with Ira Spa. Our team will confirm your session shortly.</p>
-			<button type="button" id="bbp-done" class="bbp-submit">CLOSE</button>
+			<div class="bbp-success-icon">✨</div>
+			<h3>Reservation Requested</h3>
+			<p>
+				Thank you for booking with Ira Spa. Our concierge will call you
+				shortly to confirm your session.
+			</p>
+			<button type="button" id="bbp-done" class="bbp-done-btn">
+				Close
+			</button>
 		</div>
 	</div>
 </div>
@@ -109,7 +125,8 @@
 		position: fixed;
 		inset: 0;
 		z-index: 9999;
-		background: rgba(0, 0, 0, 0.72);
+		background: rgba(0, 0, 0, 0.78);
+		backdrop-filter: blur(4px);
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -122,151 +139,255 @@
 	}
 
 	.bbp-modal {
-		background: #ffffff;
-		color: #222222;
+		position: relative;
 		width: 100%;
-		max-width: 600px;
+		max-width: 440px;
 		max-height: 92vh;
 		overflow-y: auto;
-		padding: 1.5rem 1.75rem 1.75rem;
-		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-		position: relative;
-		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-	}
-
-	.bbp-header {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 1.25rem;
-	}
-
-	.bbp-title {
-		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-		font-size: clamp(1.5rem, 3vw, 2rem);
-		font-weight: 400;
-		color: #2c2c2c;
-		margin: 0;
-		line-height: 1.2;
+		background: #141413;
+		border: 1px solid rgba(207, 162, 60, 0.32);
+		border-radius: var(--radius-lg, 14px);
+		padding: 1.65rem 1.5rem 1.5rem;
+		box-shadow: 0 20px 55px rgba(0, 0, 0, 0.7);
+		animation: bbpPopIn 0.28s ease-out forwards;
 	}
 
 	.bbp-close {
-		background: transparent;
-		border: 1.5px solid #222222;
-		border-radius: 3px;
-		color: #222222;
-		width: 24px;
-		height: 24px;
-		font-size: 1.05rem;
+		position: absolute;
+		top: 0.9rem;
+		right: 0.9rem;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		border: 1px solid rgba(207, 162, 60, 0.35);
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--color-accent, #cfa23c);
+		font-size: 1.25rem;
 		line-height: 1;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
 		cursor: pointer;
-		flex-shrink: 0;
-		padding: 0;
+		transition: background 0.2s ease, border-color 0.2s ease;
 	}
 
 	.bbp-close:hover {
-		background: #f2f2f2;
+		background: rgba(207, 162, 60, 0.16);
+		border-color: var(--color-accent, #cfa23c);
+	}
+
+	.bbp-header {
+		margin-bottom: 1.15rem;
+		padding-right: 2rem;
+		text-align: left;
+	}
+
+	.bbp-eyebrow {
+		display: block;
+		font-size: 0.65rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--color-accent, #cfa23c);
+		margin-bottom: 0.25rem;
+	}
+
+	.bbp-title {
+		font-family: var(--font-display, serif);
+		font-size: 1.35rem;
+		font-weight: 500;
+		color: var(--color-text, #f3efe7);
+		margin: 0 0 0.25rem 0;
+	}
+
+	.bbp-subtitle {
+		font-size: 0.78rem;
+		color: var(--color-text-faint, rgba(243, 239, 231, 0.6));
+		margin: 0;
+		line-height: 1.4;
 	}
 
 	.bbp-form {
 		display: flex;
 		flex-direction: column;
-		gap: 0.9rem;
+		gap: 0.85rem;
+	}
+
+	.bbp-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.65rem;
 	}
 
 	.bbp-field {
 		display: flex;
 		flex-direction: column;
-		gap: 0.35rem;
+		gap: 0.3rem;
 	}
 
 	.bbp-field label {
-		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-		font-size: 0.92rem;
-		font-weight: 400;
-		letter-spacing: 0;
-		text-transform: none;
-		color: #333333;
+		font-size: 0.68rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--color-accent, #cfa23c);
 		margin: 0;
 	}
 
 	.bbp-field input,
 	.bbp-field select {
 		width: 100%;
-		padding: 0.65rem 0.85rem;
-		font-size: 0.95rem;
-		font-family: inherit;
-		color: #444444;
-		background-color: #ffffff;
-		border: 1px solid #9e9e9e;
-		border-radius: 4px;
-		box-sizing: border-box;
-		color-scheme: light;
+		height: 38px;
+		background: rgba(255, 255, 255, 0.04);
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		border-radius: var(--radius-sm, 6px);
+		color: var(--color-text, #f3efe7);
+		padding: 0.45rem 0.65rem;
+		font-family: var(--font-body, sans-serif);
+		font-size: 0.8rem;
+		transition: all 0.25s ease;
+		appearance: none;
+		-webkit-appearance: none;
 	}
 
-	.bbp-field input::placeholder {
-		color: #777777;
+	.bbp-field select {
+		background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23cfa23c' d='M1.41 0L6 4.58 10.59 0 12 1.41l-6 6-6-6z'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 0.65rem center;
+		background-size: 10px 6px;
+		padding-right: 1.6rem;
+		cursor: pointer;
+	}
+
+	.bbp-field select option {
+		background: #1a1a19;
+		color: #f3efe7;
 	}
 
 	.bbp-field input:focus,
 	.bbp-field select:focus {
 		outline: none;
-		border-color: #d88f88;
-		box-shadow: 0 0 0 2px rgba(224, 152, 145, 0.25);
+		border-color: var(--color-accent, #cfa23c);
+		background: rgba(255, 255, 255, 0.07);
+		box-shadow: 0 0 0 2px rgba(207, 162, 60, 0.2);
+	}
+
+	.bbp-field input::placeholder {
+		color: rgba(243, 239, 231, 0.35);
+		font-size: 0.78rem;
+	}
+
+	.bbp-field input[type="date"] {
+		color-scheme: dark;
+	}
+
+	.bbp-field input[type="date"]::-webkit-calendar-picker-indicator {
+		filter: invert(0.8) sepia(1) saturate(5) hue-rotate(5deg);
+		cursor: pointer;
 	}
 
 	.bbp-submit {
-		margin-top: 0.4rem;
 		width: 100%;
-		padding: 0.9rem 1.5rem;
-		background-color: #e09891;
-		color: #ffffff;
+		height: 44px;
+		margin-top: 0.35rem;
+		background: var(--color-accent, #cfa23c);
+		color: #0d0d0c;
 		border: none;
-		border-radius: 2px;
-		font-size: 0.85rem;
-		font-weight: 600;
-		letter-spacing: 0.12em;
+		border-radius: var(--radius-sm, 6px);
+		font-family: var(--font-body, sans-serif);
+		font-size: 0.78rem;
+		font-weight: 700;
 		text-transform: uppercase;
+		letter-spacing: 0.1em;
 		cursor: pointer;
-		transition: background-color 0.2s ease;
+		transition: all 0.3s ease;
+		display: flex;
+		align-items: center;
+		justify-content: center;
 	}
 
 	.bbp-submit:hover:not(:disabled) {
-		background-color: #d4847c;
+		background: var(--color-accent-soft, #dfb75c);
+		transform: translateY(-1px);
+		box-shadow: 0 4px 15px rgba(207, 162, 60, 0.35);
 	}
 
 	.bbp-submit:disabled {
-		opacity: 0.7;
+		opacity: 0.65;
 		cursor: not-allowed;
 	}
 
 	.bbp-error {
-		margin: 0.25rem 0 0;
-		color: #c62828;
-		font-size: 0.85rem;
+		margin: 0;
+		padding: 0.5rem 0.75rem;
+		background: rgba(255, 80, 80, 0.12);
+		border: 1px solid rgba(255, 80, 80, 0.3);
+		border-radius: var(--radius-sm, 6px);
+		font-size: 0.75rem;
+		color: #ff6b6b;
 		text-align: center;
 	}
 
 	.bbp-success {
+		padding: 1.5rem 1rem 0.5rem;
 		text-align: center;
-		padding: 1rem 0 0.5rem;
+		animation: bbpPopIn 0.3s ease-out forwards;
+	}
+
+	.bbp-success-icon {
+		font-size: 2.5rem;
+		margin-bottom: 0.75rem;
 	}
 
 	.bbp-success h3 {
-		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-		color: #222222;
-		margin: 0 0 0.5rem;
-		font-size: 1.35rem;
+		font-family: var(--font-display, serif);
+		font-size: 1.2rem;
+		color: var(--color-accent, #cfa23c);
+		margin: 0 0 0.5rem 0;
 	}
 
 	.bbp-success p {
-		color: #555555;
-		margin: 0 0 1.25rem;
-		font-size: 0.95rem;
+		font-size: 0.8rem;
+		color: var(--color-text-muted, #ccc);
+		line-height: 1.5;
+		margin: 0 0 1.25rem 0;
+	}
+
+	.bbp-done-btn {
+		width: 100%;
+		height: 38px;
+		background: transparent;
+		border: 1px solid var(--color-accent, #cfa23c);
+		color: var(--color-accent, #cfa23c);
+		border-radius: var(--radius-sm, 6px);
+		font-size: 0.75rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		cursor: pointer;
+		transition: all 0.25s ease;
+	}
+
+	.bbp-done-btn:hover {
+		background: rgba(207, 162, 60, 0.15);
+		color: var(--color-accent-soft, #dfb75c);
+	}
+
+	@keyframes bbpPopIn {
+		0% {
+			transform: scale(0.95);
+			opacity: 0;
+		}
+		100% {
+			transform: scale(1);
+			opacity: 1;
+		}
+	}
+
+	@media (max-width: 480px) {
+		.bbp-row {
+			grid-template-columns: 1fr;
+		}
 	}
 </style>
 
@@ -333,7 +454,7 @@
 			}
 
 			if (errorEl) errorEl.hidden = true;
-			submitBtn.textContent = "SENDING...";
+			submitBtn.textContent = "Reserving...";
 			submitBtn.disabled = true;
 
 			const formData = new FormData(form);
@@ -349,7 +470,7 @@
 				const result = await response.json();
 
 				if (!response.ok || !result.success) {
-					throw new Error(result.error || "Failed to submit appointment");
+					throw new Error(result.error || "Failed to submit booking inquiry");
 				}
 
 				form.hidden = true;
@@ -357,10 +478,11 @@
 			} catch (err: any) {
 				if (errorEl) {
 					errorEl.hidden = false;
-					errorEl.textContent = err?.message || "Something went wrong. Please try again.";
+					errorEl.textContent =
+						err?.message || "Something went wrong. Please try again or call us.";
 				}
 			} finally {
-				submitBtn.textContent = "SEND";
+				submitBtn.textContent = "Reserve My Session";
 				submitBtn.disabled = false;
 			}
 		});
