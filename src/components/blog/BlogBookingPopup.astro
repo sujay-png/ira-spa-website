@@ -3,70 +3,65 @@
 ---
 
 <div
-	class="blog-popup-overlay"
 	id="blog-booking-popup"
-	style="display: none;"
+	class="bbp-overlay"
 	role="dialog"
 	aria-modal="true"
-	aria-labelledby="blog-popup-title"
+	aria-labelledby="bbp-title"
+	hidden
 >
-	<div class="blog-popup-card">
-		<div class="blog-popup-header">
-			<h3 id="blog-popup-title" class="blog-popup-title">Book Your Appointment</h3>
+	<div class="bbp-modal">
+		<div class="bbp-header">
+			<h2 id="bbp-title" class="bbp-title">Book Your Appointment</h2>
 			<button
 				type="button"
-				class="blog-popup-close"
-				id="blog-popup-close"
+				id="bbp-close"
+				class="bbp-close"
 				aria-label="Close appointment popup"
 			>
 				&times;
 			</button>
 		</div>
 
-		<form class="blog-popup-form" id="blog-popup-form" novalidate>
-			<div class="bp-group">
-				<label for="bp-name">Name</label>
+		<form id="bbp-form" class="bbp-form" novalidate>
+			<div class="bbp-field">
+				<label for="bbp-name">Name</label>
 				<input
 					type="text"
-					id="bp-name"
+					id="bbp-name"
 					name="name"
 					placeholder="Name"
 					required
 				/>
 			</div>
 
-			<div class="bp-group">
-				<label for="bp-phone">Phone Number</label>
+			<div class="bbp-field">
+				<label for="bbp-phone">Phone Number</label>
 				<input
 					type="tel"
-					id="bp-phone"
+					id="bbp-phone"
 					name="phone"
 					placeholder="+91"
 					required
 				/>
 			</div>
 
-			<div class="bp-group">
-				<label for="bp-location">Location</label>
-				<select id="bp-location" name="location" required>
-					<option value="kalaburagi" selected>Kalaburagi - Gulbarga</option>
+			<div class="bbp-field">
+				<label for="bbp-location">Location</label>
+				<select id="bbp-location" name="location" required>
+					<option value="kalaburagi" selected>Kalaburgi - Gulbarga</option>
 					<option value="mangalore">Mangalore</option>
 				</select>
 			</div>
 
-			<div class="bp-group">
-				<label for="bp-date">Appointment date</label>
-				<input
-					type="date"
-					id="bp-date"
-					name="date"
-					required
-				/>
+			<div class="bbp-field">
+				<label for="bbp-date">Appointment date</label>
+				<input type="date" id="bbp-date" name="date" required />
 			</div>
 
-			<div class="bp-group">
-				<label for="bp-services">Select Services</label>
-				<select id="bp-services" name="services" required>
+			<div class="bbp-field">
+				<label for="bbp-services">Select Services</label>
+				<select id="bbp-services" name="services" required>
 					<option value="" disabled selected hidden></option>
 					<option value="massage">Body Massage</option>
 					<option value="herbal">Herbal Therapy</option>
@@ -79,9 +74,9 @@
 				</select>
 			</div>
 
-			<div class="bp-group">
-				<label for="bp-time">Preferred Time Hours</label>
-				<select id="bp-time" name="time" required>
+			<div class="bbp-field">
+				<label for="bbp-time">Preffered Time Hours</label>
+				<select id="bbp-time" name="time" required>
 					<option value="" disabled selected hidden></option>
 					<option value="10:00">10:00 AM - 11:00 AM</option>
 					<option value="11:00">11:00 AM - 12:00 PM</option>
@@ -94,90 +89,76 @@
 				</select>
 			</div>
 
-			<button type="submit" class="bp-submit-btn" id="bp-submit-btn">
+			<button type="submit" id="bbp-submit" class="bbp-submit">
 				SEND
 			</button>
 
-			<p class="bp-error" id="bp-error" style="display: none;"></p>
+			<p id="bbp-error" class="bbp-error" hidden></p>
 		</form>
 
-		<div
-			class="bp-success"
-			id="bp-success"
-			style="display: none;"
-			role="status"
-			aria-live="polite"
-		>
-			<div class="bp-success-icon">✨</div>
-			<h4>Appointment Request Sent</h4>
-			<p>Thank you for choosing Ira Spa. Our team will contact you shortly to confirm your session.</p>
-			<button type="button" class="bp-submit-btn" id="bp-done-btn">DONE</button>
+		<div id="bbp-success" class="bbp-success" hidden>
+			<h3>Appointment Request Sent</h3>
+			<p>Thank you for booking with Ira Spa. Our team will confirm your session shortly.</p>
+			<button type="button" id="bbp-done" class="bbp-submit">CLOSE</button>
 		</div>
 	</div>
 </div>
 
 <style>
-	.blog-popup-overlay {
+	.bbp-overlay {
 		position: fixed;
 		inset: 0;
 		z-index: 9999;
 		background: rgba(0, 0, 0, 0.72);
-		backdrop-filter: blur(4px);
-		-webkit-backdrop-filter: blur(4px);
+		display: flex;
 		align-items: center;
 		justify-content: center;
 		padding: 1rem;
+		overflow-y: auto;
 	}
 
-	.blog-popup-card {
+	.bbp-overlay[hidden] {
+		display: none;
+	}
+
+	.bbp-modal {
 		background: #ffffff;
 		color: #222222;
 		width: 100%;
-		max-width: 540px;
-		max-height: 90vh;
+		max-width: 600px;
+		max-height: 92vh;
 		overflow-y: auto;
 		padding: 1.5rem 1.75rem 1.75rem;
-		border-radius: 4px;
 		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-		animation: bpFadeIn 0.25s ease-out;
+		position: relative;
+		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
 	}
 
-	@keyframes bpFadeIn {
-		from {
-			opacity: 0;
-			transform: translateY(10px) scale(0.98);
-		}
-		to {
-			opacity: 1;
-			transform: translateY(0) scale(1);
-		}
-	}
-
-	.blog-popup-header {
+	.bbp-header {
 		display: flex;
 		align-items: flex-start;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-bottom: 1rem;
+		margin-bottom: 1.25rem;
 	}
 
-	.blog-popup-title {
+	.bbp-title {
 		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-		font-size: 1.65rem;
+		font-size: clamp(1.5rem, 3vw, 2rem);
 		font-weight: 400;
-		color: #222222;
+		color: #2c2c2c;
 		margin: 0;
-		line-height: 1.25;
+		line-height: 1.2;
 	}
 
-	.blog-popup-close {
+	.bbp-close {
 		background: transparent;
-		border: 1px solid #333333;
+		border: 1.5px solid #222222;
 		border-radius: 3px;
 		color: #222222;
 		width: 24px;
 		height: 24px;
-		font-size: 1.1rem;
+		font-size: 1.05rem;
 		line-height: 1;
 		display: inline-flex;
 		align-items: center;
@@ -187,162 +168,147 @@
 		padding: 0;
 	}
 
-	.blog-popup-close:hover {
+	.bbp-close:hover {
 		background: #f2f2f2;
 	}
 
-	.blog-popup-form {
+	.bbp-form {
 		display: flex;
 		flex-direction: column;
-		gap: 0.75rem;
+		gap: 0.9rem;
 	}
 
-	.bp-group {
+	.bbp-field {
 		display: flex;
 		flex-direction: column;
-		gap: 0.25rem;
+		gap: 0.35rem;
 	}
 
-	.bp-group label {
+	.bbp-field label {
 		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-		font-size: 0.85rem;
+		font-size: 0.92rem;
 		font-weight: 400;
-		color: #333333;
+		letter-spacing: 0;
 		text-transform: none;
-		letter-spacing: normal;
+		color: #333333;
 		margin: 0;
 	}
 
-	.bp-group input,
-	.bp-group select {
+	.bbp-field input,
+	.bbp-field select {
 		width: 100%;
-		padding: 0.55rem 0.75rem;
-		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-		font-size: 0.92rem;
-		color: #222222;
+		padding: 0.65rem 0.85rem;
+		font-size: 0.95rem;
+		font-family: inherit;
+		color: #444444;
 		background-color: #ffffff;
-		border: 1px solid #8c8c8c;
-		border-radius: 3px;
+		border: 1px solid #9e9e9e;
+		border-radius: 4px;
 		box-sizing: border-box;
 		color-scheme: light;
 	}
 
-	.bp-group input::placeholder {
+	.bbp-field input::placeholder {
 		color: #777777;
 	}
 
-	.bp-group input:focus,
-	.bp-group select:focus {
+	.bbp-field input:focus,
+	.bbp-field select:focus {
 		outline: none;
-		border-color: #d68e88;
+		border-color: #d88f88;
 		box-shadow: 0 0 0 2px rgba(224, 152, 145, 0.25);
 	}
 
-	.bp-submit-btn {
-		margin-top: 0.35rem;
+	.bbp-submit {
+		margin-top: 0.4rem;
 		width: 100%;
-		padding: 0.8rem 1rem;
+		padding: 0.9rem 1.5rem;
 		background-color: #e09891;
 		color: #ffffff;
-		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-		font-size: 0.85rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		border: none;
-		border-radius: 3px;
+		border-radius: 2px;
+		font-size: 0.85rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
 		cursor: pointer;
-		transition: background-color 0.2s ease, opacity 0.2s ease;
+		transition: background-color 0.2s ease;
 	}
 
-	.bp-submit-btn:hover:not(:disabled) {
-		background-color: #d3827a;
+	.bbp-submit:hover:not(:disabled) {
+		background-color: #d4847c;
 	}
 
-	.bp-submit-btn:disabled {
-		opacity: 0.65;
+	.bbp-submit:disabled {
+		opacity: 0.7;
 		cursor: not-allowed;
 	}
 
-	.bp-error {
+	.bbp-error {
 		margin: 0.25rem 0 0;
 		color: #c62828;
 		font-size: 0.85rem;
 		text-align: center;
 	}
 
-	.bp-success {
+	.bbp-success {
 		text-align: center;
-		padding: 1.25rem 0.5rem 0.25rem;
+		padding: 1rem 0 0.5rem;
 	}
 
-	.bp-success-icon {
-		font-size: 2rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.bp-success h4 {
+	.bbp-success h3 {
 		font-family: var(--font-body, system-ui, -apple-system, sans-serif);
-		font-size: 1.25rem;
 		color: #222222;
 		margin: 0 0 0.5rem;
+		font-size: 1.35rem;
 	}
 
-	.bp-success p {
+	.bbp-success p {
 		color: #555555;
-		font-size: 0.92rem;
 		margin: 0 0 1.25rem;
-	}
-
-	@media (max-width: 540px) {
-		.blog-popup-card {
-			padding: 1.25rem;
-		}
-
-		.blog-popup-title {
-			font-size: 1.35rem;
-		}
+		font-size: 0.95rem;
 	}
 </style>
 
 <script>
 	function initBlogBookingPopup() {
-		const overlay = document.getElementById("blog-booking-popup") as HTMLDivElement | null;
-		const closeBtn = document.getElementById("blog-popup-close") as HTMLButtonElement | null;
-		const form = document.getElementById("blog-popup-form") as HTMLFormElement | null;
-		const submitBtn = document.getElementById("bp-submit-btn") as HTMLButtonElement | null;
-		const errorEl = document.getElementById("bp-error") as HTMLParagraphElement | null;
-		const successEl = document.getElementById("bp-success") as HTMLDivElement | null;
-		const doneBtn = document.getElementById("bp-done-btn") as HTMLButtonElement | null;
-		const dateInput = document.getElementById("bp-date") as HTMLInputElement | null;
+		const overlay = document.getElementById("blog-booking-popup");
+		const closeBtn = document.getElementById("bbp-close");
+		const doneBtn = document.getElementById("bbp-done");
+		const form = document.getElementById("bbp-form") as HTMLFormElement | null;
+		const submitBtn = document.getElementById("bbp-submit") as HTMLButtonElement | null;
+		const errorEl = document.getElementById("bbp-error");
+		const successEl = document.getElementById("bbp-success");
+		const dateInput = document.getElementById("bbp-date") as HTMLInputElement | null;
 
-		if (!overlay || overlay.dataset.bound === "true") return;
-		overlay.dataset.bound = "true";
-
-		const STORAGE_KEY = "ira_blog_popup_dismissed";
+		if (!overlay || !form || !submitBtn) return;
 
 		if (dateInput) {
 			dateInput.min = new Date().toISOString().split("T")[0];
 		}
 
-		const openPopup = () => {
-			overlay.style.display = "flex";
-		};
+		const STORAGE_KEY = "ira_blog_booking_popup_dismissed";
 
 		const closePopup = () => {
-			overlay.style.display = "none";
+			overlay.hidden = true;
+			document.body.style.overflow = "";
 			try {
 				sessionStorage.setItem(STORAGE_KEY, "1");
 			} catch {}
 		};
 
-		let isDismissed = false;
+		const openPopup = () => {
+			overlay.hidden = false;
+			document.body.style.overflow = "hidden";
+		};
+
+		let alreadyDismissed = false;
 		try {
-			isDismissed = sessionStorage.getItem(STORAGE_KEY) === "1";
+			alreadyDismissed = sessionStorage.getItem(STORAGE_KEY) === "1";
 		} catch {}
 
-		if (!isDismissed) {
-			setTimeout(openPopup, 2500);
+		if (!alreadyDismissed) {
+			setTimeout(openPopup, 3500);
 		}
 
 		closeBtn?.addEventListener("click", closePopup);
@@ -353,24 +319,25 @@
 		});
 
 		document.addEventListener("keydown", (e) => {
-			if (e.key === "Escape" && overlay.style.display === "flex") {
+			if (e.key === "Escape" && !overlay.hidden) {
 				closePopup();
 			}
 		});
 
-		form?.addEventListener("submit", async (e) => {
+		form.addEventListener("submit", async (e) => {
 			e.preventDefault();
+
 			if (!form.checkValidity()) {
 				form.reportValidity();
 				return;
 			}
-			if (errorEl) errorEl.style.display = "none";
-			if (submitBtn) {
-				submitBtn.textContent = "SENDING...";
-				submitBtn.disabled = true;
-			}
 
-			const data = Object.fromEntries(new FormData(form).entries());
+			if (errorEl) errorEl.hidden = true;
+			submitBtn.textContent = "SENDING...";
+			submitBtn.disabled = true;
+
+			const formData = new FormData(form);
+			const data = Object.fromEntries(formData.entries());
 
 			try {
 				const response = await fetch("/api/book/", {
@@ -378,26 +345,30 @@
 					headers: { "Content-Type": "application/json" },
 					body: JSON.stringify(data),
 				});
+
 				const result = await response.json();
+
 				if (!response.ok || !result.success) {
-					throw new Error(result.error || "Failed to submit booking inquiry");
+					throw new Error(result.error || "Failed to submit appointment");
 				}
-				form.style.display = "none";
-				if (successEl) successEl.style.display = "block";
+
+				form.hidden = true;
+				if (successEl) successEl.hidden = false;
 			} catch (err: any) {
 				if (errorEl) {
-					errorEl.style.display = "block";
+					errorEl.hidden = false;
 					errorEl.textContent = err?.message || "Something went wrong. Please try again.";
 				}
 			} finally {
-				if (submitBtn) {
-					submitBtn.textContent = "SEND";
-					submitBtn.disabled = false;
-				}
+				submitBtn.textContent = "SEND";
+				submitBtn.disabled = false;
 			}
 		});
 	}
 
-	document.addEventListener("DOMContentLoaded", initBlogBookingPopup);
-	document.addEventListener("astro:page-load", initBlogBookingPopup);
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", initBlogBookingPopup);
+	} else {
+		initBlogBookingPopup();
+	}
 </script>
