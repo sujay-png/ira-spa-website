@@ -1,6 +1,7 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import Footer from "../../../components/common/Footer.astro";
+import BlogBookingPopup from "../../../components/blog/BlogBookingPopup.astro";
 import { 
 	getAllPosts, 
 	getCategories, 
@@ -98,6 +99,7 @@ const seo = getBlogPaginationSEO(pageNum, totalPages);
 	</section>
 
 	<Footer />
+	<BlogBookingPopup />
 </Layout>
 
 <style>

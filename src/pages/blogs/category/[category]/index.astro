@@ -2,6 +2,7 @@
 import Layout from "../../../../layouts/Layout.astro";
 import Footer from "../../../../components/common/Footer.astro";
 import PostGrid from "../../../../components/blog/PostGrid.astro";
+import BlogBookingPopup from "../../../../components/blog/BlogBookingPopup.astro";
 import { getAllPosts, getCategories, getPostCategories, POSTS_PER_PAGE } from "../../../../lib/wordpress";
 import { getBlogCategorySEO } from "../../../../data/seo";
 
@@ -49,4 +50,5 @@ const seo = getBlogCategorySEO(categoryName, category || "blog");
 	/>
 
 	<Footer />
+	<BlogBookingPopup />
 </Layout>

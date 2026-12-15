@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Footer from "../../components/common/Footer.astro";
 import JournalHero from "../../components/blog/JournalHero.astro";
 import PostGrid from "../../components/blog/PostGrid.astro";
+import BlogBookingPopup from "../../components/blog/BlogBookingPopup.astro";
 import { getAllPosts, getCategories, getFeaturedImage, POSTS_PER_PAGE } from "../../lib/wordpress";
 import { getSEO } from "../../data/seo";
 import { getImage } from "astro:assets";
@@ -61,4 +62,5 @@ if (heroImageUrl) {
 	/>
 
 	<Footer />
+	<BlogBookingPopup />
 </Layout>

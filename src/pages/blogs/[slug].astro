@@ -3,6 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import Footer from "../../components/common/Footer.astro";
 import BlogReadNextCard from "../../components/blog/BlogReadNextCard.astro";
 import BlogBookingForm from "../../components/blog/BlogBookingForm.astro";
+import BlogBookingPopup from "../../components/blog/BlogBookingPopup.astro";
 
 import {
 	getPostWithRelated,
@@ -179,6 +180,7 @@ const bannerSrcset = isWpBanner
 	</article>
 
 	<Footer />
+	<BlogBookingPopup />
 </Layout>
 
 <style>
