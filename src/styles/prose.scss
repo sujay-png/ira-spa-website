@@ -1,0 +1,102 @@
+/* Prose — renders raw rich-text HTML (WordPress post content & policy pages) ------ */
+
+.prose {
+  max-width: 72ch;
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+  line-height: 1.85;
+
+  >*+* {
+    margin-top: var(--space-md);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-text);
+    margin-top: var(--space-xl);
+    margin-bottom: 0;
+    font-weight: 500;
+  }
+
+  h2 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h3 {
+    font-size: var(--font-size-xl);
+  }
+
+  p,
+  ul,
+  ol {
+    margin-top: var(--space-sm);
+  }
+
+  a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(207, 162, 60, 0.35);
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--color-accent-soft);
+      text-decoration-color: currentColor;
+    }
+  }
+
+  strong {
+    color: var(--color-text);
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4rem;
+
+    li+li {
+      margin-top: 0.5rem;
+    }
+  }
+
+  blockquote {
+    margin: var(--space-lg) 0;
+    padding: var(--space-sm) var(--space-md);
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-surface);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--color-text);
+  }
+
+  img {
+    border-radius: var(--radius-md);
+    margin-block: var(--space-md);
+  }
+
+  figure {
+    margin-block: var(--space-md);
+
+    figcaption {
+      margin-top: var(--space-2xs);
+      font-size: 0.85rem;
+      color: var(--color-text-faint);
+      text-align: center;
+    }
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin-block: var(--space-lg);
+  }
+
+  iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border-radius: var(--radius-md);
+  }
+}
