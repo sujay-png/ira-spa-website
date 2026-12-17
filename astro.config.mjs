@@ -49,7 +49,7 @@ export default defineConfig({
     remotePatterns: [{ protocol: 'https', hostname: 'dashboard.iraspa.in' }],
   }, 
   build: {
-    inlineStylesheets: 'auto'
+    inlineStylesheets: 'always'
   },
   devToolbar: {
     enabled: false
