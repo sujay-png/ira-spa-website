@@ -26,12 +26,12 @@ function releaseSlot(): void {
 	if (next) next();
 }
 
-export async function fetchGraphQL<T = any>(query: string, variables = {}, retries = 2): Promise<T | null> {
+export async function fetchGraphQL<T = any>(query: string, variables = {}, retries = 1): Promise<T | null> {
 	await acquireSlot();
 	try {
 		for (let attempt = 0; attempt <= retries; attempt++) {
 			const controller = new AbortController();
-			const timeoutId = setTimeout(() => controller.abort(), 25000);
+			const timeoutId = setTimeout(() => controller.abort(), 10000);
 			try {
 				const res = await fetch(WP_GRAPHQL_URL, {
 					method: "POST",
