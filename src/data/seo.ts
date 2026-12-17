@@ -956,6 +956,15 @@ export function sanitizePostContent(htmlContent: string, fallbackTitle: string =
 	// 5. Optimize content images with responsive srcset, sizes, and Vercel edge compression
 	cleaned = optimizePostContentImages(cleaned);
 
+	// 6. Normalize heading levels so they never skip a level after the page <h1>
+	let lastHeadingLevel = 1;
+	cleaned = cleaned.replace(/<h([1-6])(\b[^>]*)>([\s\S]*?)<\/h\1>/gi, (_match, rawLevel, attrs, inner) => {
+		const parsed = Number(rawLevel);
+		const clamped = Math.max(2, Math.min(parsed, lastHeadingLevel + 1, 6));
+		lastHeadingLevel = clamped;
+		return `<h${clamped}${attrs}>${inner}</h${clamped}>`;
+	});
+
 	return cleaned;
 }
 
