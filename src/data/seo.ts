@@ -976,8 +976,9 @@ export function optimizePostContentImages(htmlContent: string): string {
 		const masterSrc = rawSrc.replace(/-\d+x\d+(\.[a-z0-9]+)$/i, "$1");
 		const encodedSrc = encodeURIComponent(masterSrc);
 
-		const mobileSrc = `/_image/?href=${encodedSrc}&w=380&q=68&f=webp`;
-		const desktopSrc = `/_image/?href=${encodedSrc}&w=680&q=68&f=webp`;
+		const mobileSrc1x = `/_image/?href=${encodedSrc}&w=380&q=68&f=webp`;
+		const mobileSrc2x = `/_image/?href=${encodedSrc}&w=600&q=68&f=webp`;
+		const desktopSrc = `/_image/?href=${encodedSrc}&w=768&q=68&f=webp`;
 
 		let newAttrs = attrs
 			.replace(/\bsrc=(["']).*?\1/i, `src="${desktopSrc}"`)
@@ -996,7 +997,7 @@ export function optimizePostContentImages(htmlContent: string): string {
 			newAttrs += ` decoding="async"`;
 		}
 
-		return `<picture><source media="(max-width: 640px)" srcset="${mobileSrc}" /><img${newAttrs} /></picture>`;
+		return `<picture><source media="(max-width: 640px)" srcset="${mobileSrc1x} 1x, ${mobileSrc2x} 2x" /><img${newAttrs} /></picture>`;
 	});
 }
 
