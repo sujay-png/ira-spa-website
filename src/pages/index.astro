@@ -320,6 +320,21 @@ const homeSchema = {
     <InstagramFeed />
     <HomeBlogs />
     <Footer />
+    <button
+        type="button"
+        id="home-floating-widget"
+        class="floating-snowman-btn"
+        aria-label="Reserve Your Session"
+    >
+        <img
+            src="/images/snowman-widget.png"
+            alt="Reserve Your Session"
+            width="80"
+            height="94"
+            loading="lazy"
+            decoding="async"
+        />
+    </button>
     <BlogBookingPopup />
     <script type="application/ld+json" set:html={JSON.stringify(homeSchema)} />
 </Layout>
@@ -394,6 +409,30 @@ const homeSchema = {
         line-height: 1.7;
     }
 
+    .floating-snowman-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 999;
+        width: 80px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        transition: transform 0.25s ease;
+    }
+
+    .floating-snowman-btn:hover {
+        transform: translateY(-4px) scale(1.04);
+    }
+
+    .floating-snowman-btn img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+
     @media (max-width: 768px) {
         .hero {
             height: 82vh;
@@ -403,5 +442,22 @@ const homeSchema = {
         .hero__title {
             font-size: clamp(1.75rem, 6vw, 2.5rem);
         }
+
+        .floating-snowman-btn {
+            right: 12px;
+            bottom: 14px;
+            width: 64px;
+        }
     }
 </style>
+
+<script>
+    const floatingBtn = document.getElementById("home-floating-widget");
+    floatingBtn?.addEventListener("click", () => {
+        const popup = document.getElementById("blog-booking-popup");
+        if (popup) {
+            popup.hidden = false;
+            document.body.style.overflow = "hidden";
+        }
+    });
+</script>
