@@ -209,6 +209,7 @@ const jsonLd = {
 
 		<script is:inline type="text/javascript">
 			(function(c,l,a,r,i,t,y){
+				if(c.navigator&&c.navigator.webdriver)return;
 				c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
 				var loaded=false;
 				function loadClarity(){
@@ -217,7 +218,7 @@ const jsonLd = {
 					t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
 					y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
 				}
-				["pointerdown","keydown","touchstart","wheel","mousemove"].forEach(function(ev){
+				["pointerdown","keydown","touchstart"].forEach(function(ev){
 					c.addEventListener(ev,loadClarity,{once:true,passive:true});
 				});
 			})(window, document, "clarity", "script", "u2d83yza4g");

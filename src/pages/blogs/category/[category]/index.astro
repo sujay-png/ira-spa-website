@@ -5,7 +5,8 @@ import PostGrid from "../../../../components/blog/PostGrid.astro";
 import { getAllPosts, getCategories, getPostCategories, POSTS_PER_PAGE } from "../../../../lib/wordpress";
 import { getBlogCategorySEO } from "../../../../data/seo";
 
-Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=86400');
+Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
+Astro.response.headers.set('Vercel-CDN-Cache-Control', 'public, s-maxage=86400, stale-while-revalidate=604800');
 
 const { category } = Astro.params;
 const [categories, allPosts] = await Promise.all([getCategories(), getAllPosts()]);
