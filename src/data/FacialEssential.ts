@@ -6,7 +6,7 @@ export const facialEssentialGroups = [
                 slug: "watermelon-cleanup",
                 name: "Watermelon",
                
-                image: "/images/clean-ups-watermelon.webp",
+                image: "/images/clean-ups-watermelon.jpg",
                 prices: [{ label: "30 min", price: "₹700" }],
             },
             {
