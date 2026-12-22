@@ -16,6 +16,7 @@ import InstagramFeed from "../components/Home/InstagramFeed.astro";
 import HomeBlogs from "../components/Home/HomeBlogs.astro";
 import Footer from "../components/common/Footer.astro";
 import heroImg from "../images/hero-home.webp";
+import snowmanImg from "../images/snowman-widget.png";
 import { getSEO } from "../data/seo";
 import Accordion from "../components/shared/Accordion.astro";
 import BlogBookingPopup from "../components/blog/BlogBookingPopup.astro";
@@ -326,11 +327,15 @@ const homeSchema = {
         class="floating-snowman-btn"
         aria-label="Reserve Your Session"
     >
-        <img
-            src="/images/snowman-widget.png"
+        <Image
+            src={snowmanImg}
             alt="Reserve Your Session"
-            width="80"
-            height="94"
+            widths={[64, 128, 160]}
+            sizes="(max-width: 768px) 64px, 80px"
+            width={80}
+            height={99}
+            format="webp"
+            quality={75}
             loading="lazy"
             decoding="async"
         />
