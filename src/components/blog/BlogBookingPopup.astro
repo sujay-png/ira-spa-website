@@ -1,10 +1,16 @@
 ---
 // src/components/blog/BlogBookingPopup.astro
+interface Props {
+	autoOpen?: boolean;
+}
+
+const { autoOpen = true } = Astro.props;
 ---
 
 <div
 	id="blog-booking-popup"
 	class="bbp-overlay"
+	data-auto-open={String(autoOpen)}
 	role="dialog"
 	aria-modal="true"
 	aria-labelledby="bbp-title"
@@ -384,6 +390,13 @@
 		}
 	}
 
+	@media (max-width: 768px) {
+		.bbp-overlay {
+			backdrop-filter: none;
+			background: rgba(0, 0, 0, 0.85);
+		}
+	}
+
 	@media (max-width: 480px) {
 		.bbp-row {
 			grid-template-columns: 1fr;
@@ -428,7 +441,9 @@
 			alreadyDismissed = sessionStorage.getItem(STORAGE_KEY) === "1";
 		} catch {}
 
-		if (!alreadyDismissed) {
+		const autoOpen = overlay.dataset.autoOpen !== "false";
+
+		if (autoOpen && !alreadyDismissed) {
 			setTimeout(openPopup, 3500);
 		}
 

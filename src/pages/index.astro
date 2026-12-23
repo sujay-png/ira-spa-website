@@ -340,7 +340,7 @@ const homeSchema = {
             decoding="async"
         />
     </button>
-    <BlogBookingPopup />
+    <BlogBookingPopup autoOpen={false} />
     <script type="application/ld+json" set:html={JSON.stringify(homeSchema)} />
 </Layout>
 
@@ -424,6 +424,7 @@ const homeSchema = {
         border: none;
         background: transparent;
         cursor: pointer;
+        contain: layout style;
         transition: transform 0.25s ease;
     }
 
