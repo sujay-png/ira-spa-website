@@ -243,5 +243,9 @@ const services = [
 		);
 		revealEls.forEach((el) => observer.observe(el));
 	}
-	initReveal();
+	if ("requestIdleCallback" in window) {
+		(window as any).requestIdleCallback(initReveal, { timeout: 1500 });
+	} else {
+		setTimeout(initReveal, 100);
+	}
 </script>

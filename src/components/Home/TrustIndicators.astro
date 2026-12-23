@@ -249,5 +249,9 @@
     }
   }
 
-  initTrustIndicators();
+  if ("requestIdleCallback" in window) {
+    (window as any).requestIdleCallback(initTrustIndicators, { timeout: 1500 });
+  } else {
+    setTimeout(initTrustIndicators, 100);
+  }
 </script>
