@@ -503,9 +503,17 @@ const { autoOpen = true } = Astro.props;
 		});
 	}
 
+	const scheduleBlogBookingPopup = () => {
+		if ("requestIdleCallback" in window) {
+			(window as any).requestIdleCallback(initBlogBookingPopup, { timeout: 1500 });
+		} else {
+			setTimeout(initBlogBookingPopup, 50);
+		}
+	};
+
 	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", initBlogBookingPopup);
+		document.addEventListener("DOMContentLoaded", scheduleBlogBookingPopup);
 	} else {
-		initBlogBookingPopup();
+		scheduleBlogBookingPopup();
 	}
 </script>

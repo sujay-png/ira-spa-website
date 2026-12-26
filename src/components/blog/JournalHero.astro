@@ -30,7 +30,7 @@ const isRemote = Boolean(heroSrc && heroSrc.startsWith("http"));
 				quality={72}
 				fetchpriority="high"
 				loading="eager"
-				decoding="async"
+				decoding="sync"
 			/>
 		) : (
 			<img
@@ -39,7 +39,7 @@ const isRemote = Boolean(heroSrc && heroSrc.startsWith("http"));
 				class="journal-hero__img"
 				fetchpriority="high"
 				loading="eager"
-				decoding="async"
+				decoding="sync"
 			/>
 		)}
 		<div class="journal-hero__overlay" aria-hidden="true"></div>

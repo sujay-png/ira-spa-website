@@ -810,10 +810,18 @@ const categories = [
         }, { passive: true });
     }
 
+    const scheduleMenuCarousel = () => {
+        if ("requestIdleCallback" in window) {
+            (window as any).requestIdleCallback(initMenuCarousel, { timeout: 1500 });
+        } else {
+            setTimeout(initMenuCarousel, 50);
+        }
+    };
+
     /* Initial load */
     if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initMenuCarousel);
+        document.addEventListener("DOMContentLoaded", scheduleMenuCarousel);
     } else {
-        initMenuCarousel();
+        scheduleMenuCarousel();
     }
 </script>

@@ -311,9 +311,17 @@ const testimonials = [
 		});
 	}
 
+	const scheduleTestimonialCarousel = () => {
+		if ("requestIdleCallback" in window) {
+			(window as any).requestIdleCallback(initTestimonialCarousel, { timeout: 1500 });
+		} else {
+			setTimeout(initTestimonialCarousel, 50);
+		}
+	};
+
 	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", initTestimonialCarousel);
+		document.addEventListener("DOMContentLoaded", scheduleTestimonialCarousel);
 	} else {
-		initTestimonialCarousel();
+		scheduleTestimonialCarousel();
 	}
 </script>
