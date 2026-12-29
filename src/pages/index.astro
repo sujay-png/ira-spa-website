@@ -16,6 +16,7 @@ import InstagramFeed from "../components/Home/InstagramFeed.astro";
 import HomeBlogs from "../components/Home/HomeBlogs.astro";
 import Footer from "../components/common/Footer.astro";
 import heroImg from "../images/hero-home.webp";
+import newYearImg from "../images/newyear-widget.png";
 import { getSEO } from "../data/seo";
 import Accordion from "../components/shared/Accordion.astro";
 import BlogBookingPopup from "../components/blog/BlogBookingPopup.astro";
@@ -320,7 +321,26 @@ const homeSchema = {
     <InstagramFeed />
     <HomeBlogs />
     <Footer />
-    <BlogBookingPopup />
+    <button
+        type="button"
+        id="home-floating-widget"
+        class="floating-newyear-btn"
+        aria-label="Reserve Your Session"
+    >
+        <Image
+            src={newYearImg}
+            alt="Happy New Year 2027 - Reserve Your Session"
+            widths={[64, 80, 128, 160]}
+            sizes="(max-width: 768px) 64px, 80px"
+            width={80}
+            height={113}
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+        />
+    </button>
+    <BlogBookingPopup autoOpen={false} />
     <script type="application/ld+json" set:html={JSON.stringify(homeSchema)} />
 </Layout>
 
@@ -394,6 +414,47 @@ const homeSchema = {
         line-height: 1.7;
     }
 
+    @keyframes newyearPulse {
+        0%, 100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.08);
+        }
+    }
+
+    .floating-newyear-btn {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 999;
+        width: 80px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        contain: layout style;
+        animation: newyearPulse 2s ease-in-out infinite;
+        transition: transform 0.25s ease;
+    }
+
+    .floating-newyear-btn:hover {
+        animation-play-state: paused;
+        transform: translateY(-4px) scale(1.08);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .floating-newyear-btn {
+            animation: none;
+        }
+    }
+
+    .floating-newyear-btn img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
     @media (max-width: 768px) {
         .hero {
             height: 82vh;
@@ -403,5 +464,22 @@ const homeSchema = {
         .hero__title {
             font-size: clamp(1.75rem, 6vw, 2.5rem);
         }
+
+        .floating-newyear-btn {
+            right: 12px;
+            bottom: 14px;
+            width: 64px;
+        }
     }
 </style>
+
+<script>
+    const floatingBtn = document.getElementById("home-floating-widget");
+    floatingBtn?.addEventListener("click", () => {
+        const popup = document.getElementById("blog-booking-popup");
+        if (popup) {
+            popup.hidden = false;
+            document.body.style.overflow = "hidden";
+        }
+    });
+</script>
