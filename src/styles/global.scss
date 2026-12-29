@@ -471,7 +471,7 @@ label {
   width: 100%;
   min-height: 100vh;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   background-size: cover;
   background-position: center;
   overflow: hidden;
@@ -497,7 +497,7 @@ label {
   .container {
     position: relative;
     z-index: 2;
-    padding-bottom: calc(var(--space-xl) + 56px);
+    padding-block: var(--space-xl);
   }
 
   .eyebrow {
@@ -526,7 +526,7 @@ label {
       width: 100%;
       max-width: 100%;
       padding-inline: 16px;
-      padding-bottom: calc(var(--space-lg) + 48px);
+      padding-block: var(--space-lg);
       box-sizing: border-box;
     }
 
