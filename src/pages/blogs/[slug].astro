@@ -27,6 +27,10 @@ if (!post) {
 	return new Response(null, {
 		status: 404,
 		statusText: "Not found",
+		headers: {
+			"Cache-Control": "no-store, max-age=0",
+			"Vercel-CDN-Cache-Control": "no-store",
+		},
 	});
 }
 

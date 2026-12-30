@@ -109,6 +109,10 @@ export async function getPostBySlug(slug: string): Promise<WPPost | null> {
 export async function getPostWithRelated(slug: string): Promise<{ post: WPPost | null; recentPosts: WPPost[] }> {
 	const data = await fetchGraphQL(POST_WITH_RELATED_QUERY, { slug });
 	if (!data?.post) {
+		const fallbackPost = await getPostBySlug(slug);
+		if (fallbackPost) {
+			return { post: fallbackPost, recentPosts: cachedPosts || [] };
+		}
 		return { post: null, recentPosts: [] };
 	}
 
