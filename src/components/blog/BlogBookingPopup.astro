@@ -32,6 +32,7 @@ const { autoOpen = true } = Astro.props;
 			<p class="bbp-subtitle">
 				Indulge in holistic therapies at Ira Spa.
 			</p>
+			<p class="bbp-offer">Relax More, Stress Less – Enjoy New Year <span class="bbp-offer-highlight">10% OFF!</span></p>
 		</div>
 
 		<form id="bbp-form" class="bbp-form" novalidate>
@@ -211,6 +212,19 @@ const { autoOpen = true } = Astro.props;
 		color: var(--color-text-faint, rgba(243, 239, 231, 0.6));
 		margin: 0;
 		line-height: 1.4;
+	}
+
+	.bbp-offer {
+		margin: 0.45rem 0 0;
+		font-size: 0.85rem;
+		color: var(--color-text, #f3efe7);
+		line-height: 1.4;
+	}
+
+	.bbp-offer-highlight {
+		font-size: 1.15rem;
+		font-weight: 700;
+		color: #ffd700;
 	}
 
 	.bbp-form {
